@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block title %}لیست دانشجویان - آموزشیار{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <!-- Title Card -->
+    <div class="card shadow-sm p-4 mb-4">
+        <h4 class="text-primary mb-3">👨‍🎓 لیست دانشجویان</h4>
+        <p class="text-muted">در این بخش می‌توانید لیست تمامی دانشجویان ثبت‌شده را مشاهده کنید.</p>
+    </div>
+
+    <!-- Students Table -->
+    <div class="card shadow-sm p-4">
+        {% if students %}
+        <div class="table-responsive">
+            <table class="table table-bordered align-middle text-center">
+                <thead class="table-primary">
+                    <tr>
+                        <th>کد دانشجو</th>
+                        <th>نام</th>
+                        <th>نام خانوادگی</th>
+                        <th>نام کاربری</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for s in students %}
+                    <tr>
+                        <td>{{ s.code }}</td>
+                        <td>{{ s.firstname }}</td>
+                        <td>{{ s.lastname }}</td>
+                        <td>{{ s.username }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+            <p class="text-muted text-center">هنوز هیچ دانشجویی ثبت نشده است.</p>
+        {% endif %}
+    </div>
+
+    <!-- Back Button -->
+    <div class="text-end mt-3">
+        <a href="{{ url_for('dashboard_employee') }}" class="btn btn-secondary px-4">بازگشت</a>
+    </div>
+
+</div>
+{% endblock %}

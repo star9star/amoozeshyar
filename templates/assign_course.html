@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% block title %}تخصیص درس به استاد - آموزشیار{% endblock %}
+
+{% block content %}
+<div class="card p-4 shadow-sm mb-4">
+    <h4 class="text-primary mb-3">🧩 تخصیص درس به استاد</h4>
+
+    {% if message %}
+        <div class="alert alert-info text-center fw-bold">{{ message }}</div>
+    {% endif %}
+
+    <form method="POST">
+        <div class="row g-3">
+            <!-- Teacher -->
+            <div class="col-md-6">
+                <label class="form-label">انتخاب استاد</label>
+                <select name="teacher_code" class="form-select" required>
+                    <option value="">-- انتخاب استاد --</option>
+                    {% for t in teachers %}
+                        <option value="{{ t.code }}">{{ t.firstname }} {{ t.lastname }} ({{ t.code }})</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <!-- Course -->
+            <div class="col-md-6">
+                <label class="form-label">انتخاب درس</label>
+                <select name="course_code" class="form-select" required>
+                    <option value="">-- انتخاب درس --</option>
+                    {% for c in courses %}
+                        <option value="{{ c.code }}">{{ c.name }} ({{ c.code }})</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+
+        <div class="text-end mt-4">
+            <button type="submit" class="btn btn-primary px-4">ثبت تخصیص</button>
+            <a href="{{ url_for('dashboard_employee') }}" class="btn btn-secondary px-4">بازگشت</a>
+        </div>
+    </form>
+</div>
+
+<div class="card p-4 shadow-sm">
+    <h5 class="text-primary mb-3">📋 لیست تخصیص‌ها</h5>
+
+    {% if assignments %}
+        <table class="table table-bordered align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>کد استاد</th>
+                    <th>نام استاد</th>
+                    <th>کد درس</th>
+                    <th>نام درس</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for a in assignments %}
+                <tr>
+                    <td>{{ a.teacher_code }}</td>
+                    <td>{{ a.teacher_name }}</td>
+                    <td>{{ a.course_code }}</td>
+                    <td>{{ a.course_name }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p class="text-muted text-center">هیچ تخصیصی ثبت نشده</p>
+    {% endif %}
+</div>
+{% endblock %}

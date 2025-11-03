@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% block title %}مشاهده نمرات - آموزشیار{% endblock %}
+
+{% block content %}
+<div class="card p-4 shadow-sm">
+    <h4 class="text-primary mb-3">📊 مشاهده نمرات دانشجویان</h4>
+
+    <form method="POST">
+        <div class="row g-3">
+            <div class="col-md-8">
+                <label class="form-label">انتخاب درس</label>
+                <select name="course_code" class="form-select" required>
+                    <option value="">-- انتخاب درس --</option>
+                    {% for c in courses %}
+                        <option value="{{ c.code }}" {% if selected_course == c.code %}selected{% endif %}>
+                            {{ c.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-4 d-flex align-items-end">
+                <button class="btn btn-primary w-100">نمایش نمرات</button>
+            </div>
+        </div>
+    </form>
+
+    {% if students %}
+        <hr>
+        <table class="table table-bordered mt-3">
+            <thead class="table-light">
+                <tr>
+                    <th>کد دانشجو</th>
+                    <th>نام</th>
+                    <th>نام خانوادگی</th>
+                    <th>نمره</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for s in students %}
+                <tr {% if top_student and s.student_code == top_student.student_code %}class="table-success fw-bold"{% endif %}>
+                    <td>{{ s.student_code }}</td>
+                    <td>{{ s.firstname }}</td>
+                    <td>{{ s.lastname }}</td>
+                    <td>{{ s.grade }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        {% if top_student %}
+        <div class="alert alert-success mt-3">
+            🏆 دانشجوی برتر: <strong>{{ top_student.firstname }} {{ top_student.lastname }}</strong> با نمره {{ top_student.grade }}
+        </div>
+        {% endif %}
+    {% endif %}
+
+    <div class="text-end mt-3">
+        <a href="{{ url_for('dashboard_teacher') }}" class="btn btn-secondary px-4">بازگشت</a>
+    </div>
+</div>
+{% endblock %}

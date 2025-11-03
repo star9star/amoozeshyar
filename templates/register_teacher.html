@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% block title %}ثبت استاد - آموزشیار{% endblock %}
+
+{% block content %}
+<div class="card p-4 shadow-sm mb-4">
+    <h4 class="text-primary mb-3">👨‍🏫 ثبت استاد جدید</h4>
+
+    {% if error %}
+        <div class="alert alert-danger">{{ error }}</div>
+    {% endif %}
+    {% if message %}
+        <div class="alert alert-success">{{ message }}</div>
+    {% endif %}
+
+    <form method="POST">
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label">نام</label>
+                <input type="text" name="firstname" class="form-control" required>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">نام خانوادگی</label>
+                <input type="text" name="lastname" class="form-control" required>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">نام کاربری</label>
+                <input type="text" name="username" class="form-control" required>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">رمز عبور</label>
+                <input type="password" name="password" class="form-control" required>
+            </div>
+        </div>
+
+        <div class="text-end mt-4">
+            <button type="submit" class="btn btn-primary px-4">ثبت استاد</button>
+            <a href="{{ url_for('dashboard_employee') }}" class="btn btn-secondary px-4">بازگشت</a>
+        </div>
+    </form>
+</div>
+
+<div class="card p-4 shadow-sm">
+    <h5 class="text-primary mb-3">📋 لیست استادان</h5>
+
+    {% if teachers %}
+        <div class="table-responsive">
+            <table class="table table-bordered">
+                <thead class="table-light">
+                    <tr>
+                        <th>کد استاد</th>
+                        <th>نام</th>
+                        <th>نام خانوادگی</th>
+                        <th>نام کاربری</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for t in teachers %}
+                    <tr>
+                        <td>{{ t.code }}</td>
+                        <td>{{ t.firstname }}</td>
+                        <td>{{ t.lastname }}</td>
+                        <td>{{ t.username }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p class="text-muted">هنوز استادی ثبت نشده است.</p>
+    {% endif %}
+</div>
+{% endblock %}

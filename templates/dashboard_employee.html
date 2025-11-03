@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}داشبورد کارمند - آموزشیار{% endblock %}
+
+{% block content %}
+<div class="card p-4 shadow-sm">
+    <h3 class="text-primary mb-3">🎓 خوش آمدید {{ username }}!</h3>
+    <p class="text-muted mb-4">لطفاً عملیات مورد نظر را انتخاب کنید:</p>
+
+    <div class="row g-3">
+        <div class="col-md-4">
+            <a href="{{ url_for('register_teacher') }}" class="btn btn-primary w-100 py-3">👨‍🏫 ثبت استاد</a>
+        </div>
+        <div class="col-md-4">
+            <a href="{{ url_for('register_student') }}" class="btn btn-primary w-100 py-3">👨‍🎓 ثبت دانشجو</a>
+        </div>
+        <div class="col-md-4">
+            <a href="{{ url_for('register_course') }}" class="btn btn-primary w-100 py-3">📘 ثبت درس</a>
+        </div>
+        <div class="col-md-6">
+            <a href="{{ url_for('assign_course_page') }}" class="btn btn-info w-100 py-3">🧩 تخصیص درس به استاد</a>
+        </div>
+        <div class="col-md-6">
+            <a href="{{ url_for('view_courses') }}" class="btn btn-secondary w-100 py-3">📋 مشاهده لیست دروس</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block title %}مشاهده کارنامه و معدل - آموزشیار{% endblock %}
+
+{% block content %}
+<div class="card p-4 shadow-sm">
+    <h4 class="text-primary mb-3">📊 کارنامه شما</h4>
+
+    {% if transcript %}
+        <table class="table table-bordered align-middle">
+            <thead class="table-primary">
+                <tr>
+                    <th>درس</th>
+                    <th>استاد</th>
+                    <th>نمره</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for t in transcript %}
+                <tr>
+                    <td>{{ t.course_name }}</td>
+                    <td>{{ t.teacher_firstname }} {{ t.teacher_lastname }}</td>
+                    <td>
+                        {% if t.grade %}
+                            {{ t.grade }}
+                        {% else %}
+                            <span class="text-muted">ثبت نشده</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        {% if avg %}
+        <div class="alert alert-success text-center fw-bold">معدل: {{ avg }}</div>
+        {% endif %}
+    {% else %}
+        <p class="text-muted">درسی ثبت نشده است.</p>
+    {% endif %}
+</div>
+
+<div class="text-end mt-3">
+    <a href="{{ url_for('dashboard_student') }}" class="btn btn-secondary px-4">بازگشت</a>
+</div>
+{% endblock %}

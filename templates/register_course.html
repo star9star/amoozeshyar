@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% block title %}ثبت درس - آموزشیار{% endblock %}
+
+{% block content %}
+<div class="card p-4 shadow-sm mb-4">
+    <h4 class="text-primary mb-3">📘 ثبت درس جدید</h4>
+
+    {% if message %}
+        <div class="alert alert-success">{{ message }}</div>
+    {% endif %}
+    {% if error %}
+        <div class="alert alert-danger">{{ error }}</div>
+    {% endif %}
+
+    <form method="POST">
+        <div class="row g-3">
+            <div class="col-md-4">
+                <label class="form-label">کد درس</label>
+                <input type="text" name="code" class="form-control" required placeholder="مثلاً C101">
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">نام درس</label>
+                <input type="text" name="name" class="form-control" required placeholder="مثلاً ریاضی">
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">تعداد واحد</label>
+                <input type="number" name="units" class="form-control" min="1" max="4" required>
+            </div>
+        </div>
+
+        <div class="text-end mt-4">
+            <button type="submit" class="btn btn-primary px-4">ثبت درس</button>
+            <a href="{{ url_for('dashboard_employee') }}" class="btn btn-secondary px-4">بازگشت</a>
+        </div>
+    </form>
+</div>
+
+<div class="card p-4 shadow-sm">
+    <h5 class="text-primary mb-3">📋 لیست درس ها</h5>
+
+    {% if courses %}
+        <table class="table table-bordered">
+            <thead class="table-light">
+                <tr>
+                    <th>کد درس</th>
+                    <th>نام درس</th>
+                    <th>واحد</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for c in courses %}
+                <tr>
+                    <td>{{ c.code }}</td>
+                    <td>{{ c.name }}</td>
+                    <td>{{ c.units }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p class="text-muted">درسی ثبت نشده است.</p>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% block title %}انتخاب واحد - آموزشیار{% endblock %}
+
+{% block content %}
+<div class="card p-4 shadow-sm">
+    <h4 class="text-primary mb-3">🧾 انتخاب واحد</h4>
+
+    {% if message %}
+        <div class="alert alert-info text-center">{{ message }}</div>
+    {% endif %}
+
+    <form method="POST" class="row g-3 align-items-end">
+        <div class="col-md-9">
+            <label class="form-label">انتخاب درس و استاد</label>
+            <select name="course_code_teacher" class="form-select" required>
+                <option value="">-- انتخاب درس و استاد --</option>
+                {% for c in courses %}
+                    <option value="{{ c.course_code }}|{{ c.teacher_code }}">
+                        {{ c.course_name }} - {{ c.teacher_firstname }} {{ c.teacher_lastname }} ({{ c.units }} واحد)
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="col-md-3">
+            <button class="btn btn-primary w-100">ثبت</button>
+        </div>
+    </form>
+</div>
+
+<div class="card p-4 shadow-sm mt-4">
+    <h5 class="text-primary mb-3">📘 دروس انتخاب‌شده شما</h5>
+
+    {% if selected %}
+        <table class="table table-bordered text-center">
+            <thead class="table-primary">
+                <tr>
+                    <th>کد درس</th>
+                    <th>نام درس</th>
+                    <th>استاد</th>
+                    <th>واحد</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for s in selected %}
+                <tr>
+                    <td>{{ s.code }}</td>
+                    <td>{{ s.name }}</td>
+                    <td>{{ s.firstname }} {{ s.lastname }}</td>
+                    <td>{{ s.units }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p class="text-muted text-center">هنوز درسی انتخاب نکرده‌اید.</p>
+    {% endif %}
+
+    <div class="text-end mt-3">
+        <a href="{{ url_for('dashboard_student') }}" class="btn btn-secondary px-4">بازگشت</a>
+    </div>
+</div>
+{% endblock %}

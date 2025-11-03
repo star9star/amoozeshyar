@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block title %}لیست تخصیص درس به استاد - آموزشیار{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <!-- Title Card -->
+    <div class="card shadow-sm p-4 mb-4">
+        <h4 class="text-primary mb-3">📋 لیست تخصیص درس به استاد</h4>
+        <p class="text-muted">در این بخش می‌توانید لیست تمامی درس‌های اختصاص‌داده‌شده به اساتید را مشاهده کنید.</p>
+    </div>
+
+    <!-- Assignments Table -->
+    <div class="card shadow-sm p-4">
+        {% if assignments %}
+            <div class="table-responsive">
+                <table class="table table-bordered align-middle text-center">
+                    <thead class="table-primary">
+                        <tr>
+                            <th>کد استاد</th>
+                            <th>نام استاد</th>
+                            <th>کد درس</th>
+                            <th>نام درس</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for a in assignments %}
+                        <tr>
+                            <td>{{ a.teacher_code }}</td>
+                            <td>{{ a.teacher_firstname }} {{ a.teacher_lastname }}</td>
+                            <td>{{ a.course_code }}</td>
+                            <td>{{ a.course_name }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <p class="text-muted text-center">هنوز درسی به استادی تخصیص داده نشده است.</p>
+        {% endif %}
+    </div>
+
+    <!-- Back button -->
+    <div class="text-end mt-3">
+        <a href="{{ url_for('dashboard_employee') }}" class="btn btn-secondary px-4">بازگشت</a>
+    </div>
+</div>
+{% endblock %}

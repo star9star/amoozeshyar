@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}مشاهده دروس - آموزشیار{% endblock %}
+
+{% block content %}
+<div class="card p-4 shadow-sm">
+    <h4 class="text-primary mb-3">📚 لیست دروس</h4>
+
+    {% if courses %}
+        <table class="table table-bordered align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>کد درس</th>
+                    <th>نام درس</th>
+                    <th>واحد</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for c in courses %}
+                <tr>
+                    <td>{{ c.code }}</td>
+                    <td>{{ c.name }}</td>
+                    <td>{{ c.units }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p class="text-muted text-center">هیچ درس ثبت نشده است.</p>
+    {% endif %}
+
+    <div class="text-end mt-3">
+        <a href="{{ url_for('dashboard_employee') }}" class="btn btn-secondary px-4">بازگشت</a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block title %}ثبت نمره - آموزشیار{% endblock %}
+
+{% block content %}
+<div class="card p-4 shadow-sm mb-4">
+    <h4 class="text-primary mb-3">📝 ثبت نمره دانشجویان</h4>
+    {% if message %}
+        <div class="alert alert-info text-center">{{ message }}</div>
+    {% endif %}
+
+    <form method="POST" class="row g-3">
+        <div class="col-md-4">
+            <label class="form-label">انتخاب درس</label>
+            <select name="course_code" class="form-select" required onchange="this.form.submit()">
+                <option value="">-- انتخاب درس --</option>
+                {% for c in courses %}
+                    <option value="{{ c.code }}" {% if request.form.course_code == c.code %}selected{% endif %}>{{ c.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="col-md-4">
+            <label class="form-label">انتخاب دانشجو</label>
+            <select name="student_code" class="form-select" required>
+                <option value="">-- دانشجو --</option>
+                {% for s in students %}
+                <option value="{{ s.code }}">{{ s.firstname }} {{ s.lastname }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="col-md-2">
+            <label class="form-label">نمره</label>
+            <input type="number" step="0.01" min="0" max="20" class="form-control" name="grade" placeholder="مثلاً 18.75" required>
+        </div>
+
+        <div class="col-md-2 d-flex align-items-end">
+            <button class="btn btn-primary w-100">ثبت</button>
+        </div>
+    </form>
+</div>
+
+<div class="text-end">
+    <a href="{{ url_for('dashboard_teacher') }}" class="btn btn-secondary px-4">بازگشت</a>
+</div>
+{% endblock %}
